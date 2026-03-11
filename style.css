@@ -1,34 +1,173 @@
-/*CSS RESET*/
-*{
+/* CSS RESET */
+
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-/*BODY*/
-body{
-    font-family: sans-serif;
+
+/* BODY */
+
+body {
+    font-family: "Lato", sans-serif;
     background-color: #0f172a;
     min-height: 100vh;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     padding: 40px 20px;
 }
 
 /* CARD */
+
 .card {
-    border-color: #1e293b;
+    background-color: #1e293b;
     border-radius: 20px;
     padding: 48px 40px;
-
     width: 100%;
     max-width: 420px;
     text-align: center;
+    box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.2), 0 20px 60px rgba(0, 0, 0, 0.5);
+    animation: fadeUp 0.6s ease forwards;
+}
 
-    box-shadow:
-    0 0 0 1px rgba(99, 102, 241, 0.2),
-    0 20px 60px rgba(0,0,0,0.5);
-    
+/* IMAGE */
+
+.image img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    animation: imageFadeIn 0.8s ease forwards;
+}
+
+/* NAME */
+
+.name {
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    color: #f1f5f9;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+}
+
+/* TITLE */
+
+.title {
+    font-size: 13px;
+    color: #6366f1;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+/* DIVIDER */
+
+.divider {
+    height: 1px;
+    background: #334155;
+    margin: 20px 0;
+}
+
+/* BIO */
+
+.bio {
+    font-size: 15px;
+    color: #94a3b8;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+/* SKILLS LABEL */
+
+.skills-label {
+    color: #cbd5f5;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+/* SKILLS */
+
+.skills {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    justify-content: center;
+    margin-bottom: 32px;
+}
+
+.skills li {
+    background-color: rgba(99, 102, 241, 0.12);
+    color: #a78bfa;
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.skills li:hover {
+    transform: scale(1.05);
+    background-color: rgba(99, 102, 241, 0.2);
+}
+
+/* BUTTON */
+
+.btn {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    padding: 14px 35px;
+    border: solid rgb(195, 204, 252);
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes imageFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .card {
+        padding: 36px 24px;
+    }
+    .name {
+        font-size: 24px;
+    }
 }
